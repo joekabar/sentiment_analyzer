@@ -1,8 +1,13 @@
 """from fetcher import RedditFetcher
 from processor import SentimentAnalyzer
 from dashboard import SentimentDashboard
+import os
 
 def main():
+    if not os.getenv("REDDIT_CLIENT_ID"):
+        print("❌ ERROR: REDDIT_CLIENT_ID not found. Did you forget your .env file?")
+        return # This stops the program safely
+    
     # 1. Setup the 'Workers'
     fetcher = RedditFetcher()
     analyzer = SentimentAnalyzer()
@@ -23,12 +28,18 @@ if __name__ == "__main__":
     main()
 
 """ 
+import os
 from fetcher import RedditFetcher
 from processor import SentimentAnalyzer
 
 def main():
     # 1. Initialize our Classes (The Setup)
     print("---Initializing System---")
+    
+    if not os.getenv("REDDIT_CLIENT_ID"):
+        print("❌ ERROR: REDDIT_CLIENT_ID not found. Did you forget your .env file?")
+        return # This stops the program safely
+    
     fetcher = RedditFetcher()
     analyzer = SentimentAnalyzer()
 
